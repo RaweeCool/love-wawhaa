@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff0f5" />
+  <title>A Garden of Apologies 🌷</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;500;600;700&display=swap');
+
+    :root {
+      --pink: #f6a9c4;
+      --deep-pink: #d96b98;
+      --soft-pink: #fff0f5;
+      --cream: #fffaf0;
+      --green: #8fbd91;
+      --dark: #755466;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--dark);
+      font-family: "Mali", "Itim", cursive;
+      background: linear-gradient(180deg, #fff5f8 0%, #fff9ed 100%);
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    .screen {
+      min-height: 100svh;
+      display: none;
+      padding: 28px 18px 40px;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      isolation: isolate;
+    }
+    .screen.active { display: flex; animation: appear .7s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      width: min(100%, 760px);
+      padding: clamp(22px, 5vw, 42px);
+      text-align: center;
+      background: rgba(255,255,255,.82);
+      border: 2px solid rgba(246,169,196,.42);
+      border-radius: 30px;
+      box-shadow: 0 16px 45px rgba(190, 120, 150, .13);
+      backdrop-filter: blur(8px);
+      position: relative;
+      z-index: 2;
+    }
+    h1, h2, p { margin-top: 0; }
+    h1 { font-size: clamp(2rem, 7vw, 3.5rem); color: var(--deep-pink); line-height: 1.25; margin-bottom: 12px; }
+    h2 { font-size: clamp(1.55rem, 5vw, 2.3rem); color: var(--deep-pink); margin-bottom: 10px; }
+    p { line-height: 1.85; }
+    .subtitle { font-size: clamp(1rem, 3vw, 1.2rem); color: #98798a; }
+    .hero-art { font-size: clamp(4rem, 15vw, 8rem); margin: 12px 0; filter: drop-shadow(0 8px 8px rgba(211,130,160,.2)); animation: bob 3s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    .btn {
+      border: 0; border-radius: 999px; padding: 13px 25px; cursor: pointer;
+      color: white; font-weight: 700; font-size: 1rem;
+      background: linear-gradient(135deg, #f4a1bd, #dd78a0);
+      box-shadow: 0 7px 0 #c96890, 0 12px 22px rgba(217,107,152,.2);
+      transition: transform .18s, box-shadow .18s, filter .18s;
+      margin: 8px 5px;
+    }
+    .btn:hover { filter: brightness(1.04); transform: translateY(-2px); box-shadow: 0 9px 0 #c96890, 0 14px 24px rgba(217,107,152,.22); }
+    .btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #c96890; }
+    .btn.secondary { color: #b76a89; background: #fff; border: 2px solid #f3bfd0; box-shadow: none; }
+    .garden-card { width: min(100%, 900px); }
+    .progress-wrap { max-width: 420px; margin: 16px auto 22px; }
+    .progress-label { display:flex; justify-content:space-between; font-size:.9rem; color:#a17e91; margin-bottom:7px; }
+    .progress { height: 12px; border-radius: 20px; background:#fce1e9; overflow:hidden; }
+    .progress-fill { width:0%; height:100%; background:linear-gradient(90deg,#f7b0c9,#e57fa4); border-radius:20px; transition:width .6s ease; }
+    .garden {
+      min-height: 310px; padding: 22px 12px 10px; border-radius: 26px;
+      background: linear-gradient(#e4f5fa 0%, #f0fbf5 57%, #c8e6bd 58%, #a9d39f 100%);
+      border: 3px solid #d5edda; position:relative; overflow:hidden;
+      display:flex; align-items:flex-end; justify-content:center; gap:clamp(3px, 2vw, 18px);
+    }
+    .cloud { position:absolute; top:25px; font-size:2.2rem; opacity:.7; animation: drift 18s linear infinite alternate; }
+    .cloud.c1 { left:8%; } .cloud.c2 { right:12%; top:65px; animation-duration:24s; }
+    @keyframes drift { to { transform:translateX(35px); } }
+    .flower-plot {
+      flex: 1 1 0; width: auto; max-width: 125px; min-width: 0; height: 225px; display:flex;
+      flex-direction:column; align-items:center; justify-content:flex-end; position:relative;
+    }
+    .flower-plot .flower { font-size:clamp(2rem, 7vw, 3.5rem); transform:scale(.2); opacity:0; transition:transform .65s cubic-bezier(.2,1.5,.5,1), opacity .4s; }
+    .flower-plot.grown .flower { transform:scale(1); opacity:1; animation: flowerSway 3s ease-in-out infinite; }
+    @keyframes flowerSway { 0%,100% { rotate:-4deg; } 50% { rotate:4deg; } }
+    .stem { width:5px; height:0; background:#65a875; border-radius:8px; transition:height .6s .15s; }
+    .grown .stem { height:75px; }
+    .leaf { position:absolute; bottom:38px; font-size:1.1rem; opacity:0; transition:opacity .4s .4s; }
+    .grown .leaf { opacity:1; }
+    .plot-button { position:absolute; bottom:0; left:50%; transform:translate(-50%, 55%); border:0; background:#fff9e8; color:#a57953; border-radius:20px; padding:7px 6px; font-size:.78rem; cursor:pointer; box-shadow:0 3px 0 #dfc99e; width:max-content; max-width:140%; line-height:1.25; text-align:center; }
+    .plot-button:disabled { opacity:0; pointer-events:none; }
+    .hint { margin:17px auto 0; color:#96798b; font-size:.95rem; }
+    .message-pop {
+      min-height: 62px; margin: 18px auto 0; max-width:620px; padding:13px 17px;
+      border-radius:18px; background:#fff4f7; border:1px dashed #efabc2; color:#a45f7e;
+      opacity:0; transform:translateY(8px); transition:.35s;
+    }
+    .message-pop.show { opacity:1; transform:translateY(0); }
+    .letter {
+      max-width:650px; margin:20px auto 0; padding:clamp(22px,5vw,38px);
+      background:#fffaf0; border:1px solid #f1d9b7; border-radius:12px 24px 12px 24px;
+      box-shadow:0 9px 25px rgba(150,110,70,.12); text-align:left; position:relative;
+    }
+    .letter:before { content:""; position:absolute; inset:9px; border:1px dashed #e9cda9; border-radius:8px 18px 8px 18px; pointer-events:none; }
+    .letter p { position:relative; z-index:1; }
+    .letter .sign { text-align:right; color:#ce7897; font-size:1.1rem; margin-bottom:0; }
+    .floating { position:fixed; z-index:1; pointer-events:none; bottom:-35px; animation:floatUp linear forwards; opacity:.8; }
+    @keyframes floatUp { to { transform:translateY(-110vh) rotate(35deg); opacity:0; } }
+    .sparkle { position:fixed; pointer-events:none; z-index:5; animation:sparkle .8s ease-out forwards; }
+    @keyframes sparkle { from { transform:scale(.3); opacity:1; } to { transform:scale(1.6) translateY(-35px); opacity:0; } }
+    .small-note { font-size:.82rem; color:#b093a1; margin-top:18px; }
+    @media (max-width:520px) {
+      .screen { padding:18px 12px 28px; }
+      .card { border-radius:23px; }
+      .garden { min-height:270px; padding-left:4px; padding-right:4px; }
+      .flower-plot { height:195px; }
+      .flower-plot .flower { font-size:clamp(1.35rem, 8vw, 2.3rem); }
+      .grown .stem { height:62px; }
+      .plot-button { font-size:.62rem; padding:5px 4px; }
+      .message-pop { font-size:.9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="screen active" id="welcome">
+      <div class="card">
+        <div class="hero-art" aria-hidden="true">🌷🦋🌼</div>
+        <h1>A Little Garden<br>For Babe</h1>
+        <p class="subtitle">มีสวนดอกไม้เล็กๆ ที่นี่อยากให้เบ๊บเข้ามาดูน้าา</p>
+        <p>ดอกไม้ทั้ง 5 ดอกนี้ มีบางอย่างที่นี่อยากบอกเบ๊บซ่อนอยู่ 💗</p>
+        <button class="btn" id="enterBtn">เข้าไปในสวนกันนะเบ๊บ</button>
+        <div class="small-note">ทำขึ้นด้วยความตั้งใจของนี่นะเบ๊บ</div>
+      </div>
+    </section>
+
+    <section class="screen" id="gardenScreen">
+      <div class="card garden-card">
+        <h2>Our Little Garden</h2>
+        <p class="subtitle">ลองปลูกดอกไม้ทีละดอก แล้วอ่านข้อความที่ซ่อนอยู่ข้างในนะ</p>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>การเติบโตของสวน</span><strong id="progressText">0 / 5 ดอก</strong></div>
+          <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div class="garden" id="garden">
+          <span class="cloud c1">☁️</span><span class="cloud c2">☁️</span>
+          <div class="flower-plot" data-index="0"><span class="flower">🌷</span><span class="stem"></span><span class="leaf">🍃</span><button class="plot-button">ปลูกดอกที่ 1</button></div>
+          <div class="flower-plot" data-index="1"><span class="flower">🌼</span><span class="stem"></span><span class="leaf">🍃</span><button class="plot-button">ปลูกดอกที่ 2</button></div>
+          <div class="flower-plot" data-index="2"><span class="flower">🌸</span><span class="stem"></span><span class="leaf">🍃</span><button class="plot-button">ปลูกดอกที่ 3</button></div>
+          <div class="flower-plot" data-index="3"><span class="flower">🌻</span><span class="stem"></span><span class="leaf">🍃</span><button class="plot-button">ปลูกดอกที่ 4</button></div>
+          <div class="flower-plot" data-index="4"><span class="flower">🌺</span><span class="stem"></span><span class="leaf">🍃</span><button class="plot-button">ปลูกดอกที่ 5</button></div>
+        </div>
+        <div class="message-pop" id="messagePop" aria-live="polite">เลือกดอกไม้สักดอกเพื่อเริ่มปลูกได้เลยงับ</div>
+        <p class="hint" id="gardenHint">ทุกดอกมีข้อความเล็กๆ จากนี่อยู่ข้างในน้าา</p>
+        <button class="btn" id="letterBtn" hidden>กดเลยงับเบ๊บ</button>
+      </div>
+    </section>
+
+    <section class="screen" id="letterScreen">
+      <div class="card">
+        <div class="hero-art" aria-hidden="true">💌🌷</div>
+        <h1>A Letter For Babe</h1>
+        <p class="subtitle">จดหมายเล็กๆ จากใจนี่</p>
+        <article class="letter">
+          <p>ถึงวาหวาของนี่💖</p>
+          <p>ขอโทษนะเบ๊บที่ทำให้เบ๊บเสียใจ ทำให้เบ๊บโกรธนี่ ไม่ใช่แค่รอบนี้รอบเดียวแต่เบ๊บงอนนี่หลายรอบแล้วเรื่องนี้น่ะ นี่รู้ว่าบางครั้งการกระทำของนี่ก็ทำให้เบ๊บรู้สึกเสียใจ และนี่ก็ไม่อยากมองข้ามความรู้สึกของเบ๊บเลย</p>
+          <p>นี่อาจจะไม่ได้ทำทุกอย่างได้ดีเสมอไปนะ แต่นี่ก็อยากรับฟังเบ๊บ และค่อยๆ ปรับปรุงตัวเองให้ดีขึ้นมาตลอดนะ ไม่ใช่แค่นี่พูดว่าขอโทษอย่างเดียว แต่นี่จะพยายามทำให้ดีขึ้น ดีขึ้นและดีขึ้นไปอีกนะเบ๊บ</p>
+          <p>นี่ยังอยากอยู่กับเบ๊บอยู่นะเบ๊บ ไม่อยากเสียเบ๊บไปเลยน้าา ยังอยากอยู่ต่อไปอีก ไม่ว่าจะ 6 ปี 7 ปี 8 ปี และตลอดไป ยังรักเบ๊บและจะรักเบ๊บจนกว่าจะสิ้นลมหายใจเลยนะเบ๊บ อยากให้เบ๊บรู้ว่าเบ๊บสำคัญกับนี่จริงๆนะ</p>
+          <p>ขอบคุณที่เข้ามาดูสวนดอกไม้เล็กๆ ของนี่นะ ขอให้ดอกไม้ทั้ง 5 ดอกนี้เป็นตัวแทนของความตั้งใจที่นี่อยากดูแลความสัมพันธ์ของเราให้ดีขึ้นน้าาา🦈</p>
+          <p class="sign">จากคนที่อยากทำให้ดีขึ้นเสมอ<br>💖</p>
+        </article>
+        <button class="btn" id="againBtn">กลับไปดูสวนดอกไม้ 🌼</button>
+        <p class="small-note">รักหวาที่สุดในโลก💖🦈</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const apologyMessages = [
+      "ดอกที่ 1 — ขอโทษนะที่ทำให้เบ๊บเสียใจ นี่ไม่ได้อยากให้เป็นแบบนั้นเลยน้าา💖",
+      "ดอกที่ 2 — นี่อยากตั้งใจฟังความรู้สึกของเบ๊บให้มากกว่านี้นะเบ๊บ🦈",
+      "ดอกที่ 3 — นี่รู้ว่าคำขอโทษอย่างเดียวอาจไม่พอ นี่จะพยายามปรับปรุงตัวด้วยการกระทำนะเบ๊บ💖",
+      "ดอกที่ 4 — ขอบคุณที่อดทนและผ่านช่วงเวลาต่างๆ มาด้วยกันนะเบ๊บ นี่จะพยายามทำให้ดีขึ้นเรื่อยๆ น้าา🦈",
+      "ดอกที่ 5 — ไม่ว่าจะเกิดอะไรขึ้น นี่ยังอยากอยู่กับเบ๊บต่อไปนะเบ๊บ รักเบ๊บที่สุดในโลกเลย💖"
+    ];
+
+    const screens = document.querySelectorAll(".screen");
+    const plots = [...document.querySelectorAll(".flower-plot")];
+    const messagePop = document.getElementById("messagePop");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const letterBtn = document.getElementById("letterBtn");
+    const gardenHint = document.getElementById("gardenHint");
+    let planted = new Set();
+
+    function showScreen(id) {
+      screens.forEach(screen => screen.classList.toggle("active", screen.id === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showMessage(text) {
+      messagePop.textContent = text;
+      messagePop.classList.add("show");
+    }
+
+    function makeSparkles(target) {
+      const rect = target.getBoundingClientRect();
+      for (let i = 0; i < 7; i++) {
+        const sparkle = document.createElement("span");
+        sparkle.className = "sparkle";
+        sparkle.textContent = ["✨", "💗", "🌟"][i % 3];
+        sparkle.style.left = `${rect.left + rect.width / 2 + (Math.random() * 90 - 45)}px`;
+        sparkle.style.top = `${rect.top + rect.height / 2 + (Math.random() * 40 - 20)}px`;
+        sparkle.style.fontSize = `${14 + Math.random() * 12}px`;
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 850);
+      }
+    }
+
+    function updateProgress() {
+      const count = planted.size;
+      progressText.textContent = `${count} / 5 ดอก`;
+      progressFill.style.width = `${count * 20}%`;
+      if (count === 5) {
+        gardenHint.textContent = "สวนของเราเบ่งบานแล้ว ขอบคุณที่ปลูกดอกไม้จนครบนะ 🌸";
+        letterBtn.hidden = false;
+        for (let i = 0; i < 14; i++) setTimeout(createFloatingHeart, i * 180);
+      }
+    }
+
+    plots.forEach((plot, index) => {
+      const button = plot.querySelector("button");
+      button.addEventListener("click", () => {
+        if (planted.has(index)) return;
+        planted.add(index);
+        plot.classList.add("grown");
+        button.disabled = true;
+        button.textContent = "เติบโตแล้ว";
+        makeSparkles(plot);
+        showMessage(apologyMessages[index]);
+        updateProgress();
+      });
+    });
+
+    function createFloatingHeart() {
+      const el = document.createElement("span");
+      el.className = "floating";
+      el.textContent = ["💗", "🌸", "✨", "🦋"][Math.floor(Math.random() * 4)];
+      el.style.left = `${Math.random() * 100}vw`;
+      el.style.fontSize = `${16 + Math.random() * 22}px`;
+      el.style.animationDuration = `${5 + Math.random() * 4}s`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 9500);
+    }
+    setInterval(() => {
+      if (document.visibilityState === "visible") createFloatingHeart();
+    }, 1900);
+
+    document.getElementById("enterBtn").addEventListener("click", () => showScreen("gardenScreen"));
+    letterBtn.addEventListener("click", () => showScreen("letterScreen"));
+    document.getElementById("againBtn").addEventListener("click", () => showScreen("gardenScreen"));
+  </script>
+</body>
+</html>
